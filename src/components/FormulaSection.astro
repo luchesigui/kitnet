@@ -1,0 +1,71 @@
+---
+---
+<section class="formula-section">
+  <div class="section-tag">O Motor Financeiro</div>
+  <h2>Decisões baseadas em matemática real.</h2>
+
+  <div class="formula-box">
+    <div class="formula-label">Payback Descontado — fórmula base do simulador</div>
+    <div class="formula">
+      <span class="hl">VPL</span> =
+      Σ <em>FC<sub>t</sub></em> ÷ (1 + <span class="hl">TMA</span>)<sup>t</sup>
+    </div>
+    <div class="formula-note">
+      Onde <strong>FC<sub>t</sub></strong> = fluxo de caixa líquido do período &nbsp;·&nbsp;
+      <strong>TMA</strong> = Taxa Mínima de Atratividade (baseada na Selic atual)<br />
+      O payback é o momento em que o VPL acumulado supera zero — calculado mês a mês, em tempo real.
+    </div>
+  </div>
+</section>
+
+<style>
+  .formula-section {
+    padding: 5rem 2rem;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .formula-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 3rem;
+    margin-top: 3rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .formula-box::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 50%, rgba(200,146,42,.07), transparent);
+  }
+
+  .formula-label {
+    font-size: .75rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .formula {
+    font-family: 'Fraunces', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 700;
+    color: var(--text);
+    line-height: 1.4;
+  }
+
+  .hl { color: var(--amber-lt); }
+
+  .formula-note {
+    margin-top: 1.5rem;
+    font-size: .85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+</style>

@@ -1,0 +1,111 @@
+---
+const cards = [
+  {
+    tag: 'Gestão de Locação',
+    icon: '🏠',
+    title: 'Pilota Imóveis & MyKitnet',
+    body: 'Automatizam cobranças e rateio de utilidades, mas não têm ideia do quanto você gastou na obra. Não calculam seu ROI real.',
+  },
+  {
+    tag: 'Gestão de Obras',
+    icon: '🏗️',
+    title: 'Gestor Obras & Vigha',
+    body: 'Controlam orçamento e cronograma da construção com precisão — mas foram feitos para construtoras, não para o dono de 10 a 20 kitnets.',
+  },
+  {
+    tag: 'Viabilidade Financeira',
+    icon: '📊',
+    title: 'KAIT & Oferta Terreno',
+    body: 'Calculam VPL e TIR de verdade, mas são voltados a incorporadoras. Complexos demais e caros para o pequeno investidor.',
+  },
+];
+---
+<section id="problema" class="section">
+  <div class="section-tag">O Problema</div>
+  <h2>O mercado está fragmentado.<br />Você paga o preço.</h2>
+  <p class="lead">
+    Quem investe em kitnets vive em três mundos separados — e nenhuma ferramenta
+    atual resolve isso de ponta a ponta.
+  </p>
+
+  <div class="problem-grid">
+    {cards.map((c) => (
+      <div class="problem-card fade-up">
+        <div class="problem-tag">{c.tag}</div>
+        <div class="problem-icon">{c.icon}</div>
+        <h3>{c.title}</h3>
+        <p>{c.body}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .lead {
+    color: var(--muted);
+    max-width: 560px;
+    line-height: 1.7;
+  }
+
+  .problem-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 3.5rem;
+  }
+
+  .problem-card {
+    background: var(--surface);
+    padding: 2rem;
+    transition: background .2s;
+  }
+
+  .problem-card:hover { background: var(--surface2); }
+
+  .problem-tag {
+    display: inline-block;
+    font-size: .7rem;
+    font-weight: 600;
+    letter-spacing: .05em;
+    text-transform: uppercase;
+    background: var(--amber-dim);
+    color: var(--amber-lt);
+    border: 1px solid rgba(200,146,42,.3);
+    padding: .2rem .6rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+  }
+
+  .problem-icon {
+    font-size: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .problem-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.15rem;
+    font-weight: 700;
+    margin-bottom: .5rem;
+    color: var(--text);
+  }
+
+  .problem-card p {
+    font-size: .875rem;
+    color: var(--muted);
+    line-height: 1.65;
+  }
+
+  @media (max-width: 768px) {
+    .problem-grid { grid-template-columns: 1fr; }
+  }
+</style>

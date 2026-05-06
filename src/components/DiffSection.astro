@@ -1,0 +1,109 @@
+---
+const cards = [
+  {
+    icon: '⚡',
+    title: 'Payback Dinâmico',
+    body: 'Se a obra atrasar ou o custo de material subir 10%, o sistema recalcula automaticamente em quantos meses o payback da locação será atingido. Não é estimativa estática — é uma métrica viva.',
+    featured: true,
+  },
+  {
+    icon: '👥',
+    title: 'Modo Visualizador',
+    body: 'Crie um acesso para seus co-investidores verem fluxo de caixa e progresso da obra em tempo real — sem precisar de treinamento ou acesso à operação.',
+    featured: false,
+  },
+  {
+    icon: '🔢',
+    title: 'Método Involutivo Simplificado',
+    body: 'Descubra quanto você pode pagar em um imóvel degradado para que o retrofit ainda seja lucrativo. Direto ao ponto, sem complexidade de incorporadora.',
+    featured: false,
+  },
+];
+---
+<section class="diff-section">
+  <div class="section-tag">Diferenciais</div>
+  <h2>O que nenhum outro sistema entrega.</h2>
+
+  <div class="diff-grid">
+    {cards.map((c) => (
+      <div class={`diff-card fade-up${c.featured ? ' featured' : ''}`}>
+        <div class="diff-icon">{c.icon}</div>
+        <h3>{c.title}</h3>
+        <p>{c.body}</p>
+      </div>
+    ))}
+  </div>
+</section>
+
+<style>
+  .diff-section {
+    padding: 6rem 2rem;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .diff-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+    margin-top: 3.5rem;
+  }
+
+  .diff-card {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 2rem;
+    background: var(--surface);
+    position: relative;
+    overflow: hidden;
+    transition: border-color .25s;
+  }
+
+  .diff-card:hover { border-color: rgba(200,146,42,.35); }
+
+  .diff-card.featured {
+    background: var(--amber-dim);
+    border-color: rgba(200,146,42,.4);
+  }
+
+  .diff-card.featured::after {
+    content: 'Principal diferencial';
+    position: absolute;
+    top: 1rem; right: 1rem;
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .07em;
+    text-transform: uppercase;
+    color: var(--amber);
+    background: rgba(200,146,42,.15);
+    border: 1px solid rgba(200,146,42,.3);
+    padding: .2rem .5rem;
+    border-radius: 4px;
+  }
+
+  .diff-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 10px;
+    background: var(--amber-dim);
+    border: 1px solid rgba(200,146,42,.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .diff-card h3 {
+    font-family: 'Fraunces', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: .6rem;
+  }
+
+  .diff-card p { font-size: .875rem; color: var(--muted); line-height: 1.65; }
+
+  @media (max-width: 768px) {
+    .diff-grid { grid-template-columns: 1fr; }
+  }
+</style>

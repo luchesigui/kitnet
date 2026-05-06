@@ -1,0 +1,87 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Nav from '../components/Nav.astro';
+import Hero from '../components/Hero.astro';
+import StatsBar from '../components/StatsBar.astro';
+import ProblemSection from '../components/ProblemSection.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import DiffSection from '../components/DiffSection.astro';
+import FormulaSection from '../components/FormulaSection.astro';
+import CompareSection from '../components/CompareSection.astro';
+import WaitlistSection from '../components/WaitlistSection.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Layout>
+  <Nav />
+  <Hero />
+  <StatsBar />
+  <ProblemSection />
+  <FeaturesSection />
+  <DiffSection />
+  <FormulaSection />
+  <CompareSection />
+  <WaitlistSection />
+  <Footer />
+</Layout>
+
+<script>
+  // Scroll fade-up animation
+  const observer = new IntersectionObserver(
+    (entries) => entries.forEach((e) => { if (e.isIntersecting) e.target.classList.add('visible'); }),
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' }
+  );
+  document.querySelectorAll('.fade-up').forEach((el) => observer.observe(el));
+
+  // Generic form handler (fake door — persists to localStorage)
+  function handleLeadForm(formId: string, successId: string) {
+    const form = document.getElementById(formId) as HTMLFormElement | null;
+    if (!form) return;
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const data: Record<string, string> = { timestamp: new Date().toISOString() };
+      form.querySelectorAll('input').forEach((input) => {
+        const el = input as HTMLInputElement;
+        data[el.type || el.name || 'field'] = el.value;
+      });
+      const leads: Record<string, string>[] = JSON.parse(localStorage.getItem('kitnet_leads') ?? '[]');
+      leads.push(data);
+      localStorage.setItem('kitnet_leads', JSON.stringify(leads));
+      form.style.display = 'none';
+      const success = document.getElementById(successId);
+      if (success) success.style.display = 'block';
+      console.log('[kitnet.pro] Lead capturado:', data);
+    });
+  }
+
+  handleLeadForm('hero-form', 'hero-success');
+  handleLeadForm('waitlist-form', 'waitlist-success');
+
+  // Animated counters for stats bar
+  function animateCounter(el: Element, target: number, suffix: string) {
+    const start = performance.now();
+    const duration = 1800;
+    const update = (now: number) => {
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      (el as HTMLElement).textContent = Math.floor(eased * target) + suffix;
+      if (progress < 1) requestAnimationFrame(update);
+    };
+    requestAnimationFrame(update);
+  }
+
+  const statsBar = document.querySelector('.stats-bar');
+  let countersRun = false;
+  if (statsBar) {
+    new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting && !countersRun) {
+        countersRun = true;
+        statsBar.querySelectorAll('.stat-value').forEach((el) => {
+          const raw    = Number((el as HTMLElement).dataset.raw);
+          const suffix = (el as HTMLElement).dataset.suffix ?? '';
+          animateCounter(el, raw, suffix);
+        });
+      }
+    }, { threshold: 0.3 }).observe(statsBar);
+  }
+</script>

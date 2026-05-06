@@ -1,0 +1,113 @@
+---
+---
+<section id="waitlist" class="waitlist-section">
+  <div class="waitlist-inner">
+    <div class="waitlist-card fade-up">
+      <div class="section-tag">Acesso Antecipado</div>
+      <h2>Seja dos primeiros a testar.</h2>
+      <p>
+        Entre na lista e ganhe acesso beta gratuito no lançamento, além de 3 meses
+        de desconto exclusivo para early adopters.
+      </p>
+
+      <form class="waitlist-form" id="waitlist-form">
+        <input type="text" placeholder="Seu nome" required />
+        <input type="email" placeholder="Seu melhor e-mail" required />
+        <input type="text" placeholder="Quantas kitnets você gerencia? (ex: 8)" />
+        <button type="submit" class="btn-primary">Garantir meu acesso antecipado →</button>
+      </form>
+      <div id="waitlist-success" class="success-msg">
+        ✓ Perfeito! Você está na lista de early adopters. Entraremos em contato em breve.
+      </div>
+
+      <div class="waitlist-perks">
+        <div class="perk"><span class="perk-check">✓</span> Sem compromisso</div>
+        <div class="perk"><span class="perk-check">✓</span> Beta gratuito</div>
+        <div class="perk"><span class="perk-check">✓</span> 3 meses de desconto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .waitlist-section { padding: 6rem 2rem; text-align: center; }
+
+  .waitlist-inner { max-width: 640px; margin: 0 auto; }
+
+  .waitlist-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 3.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .waitlist-card::before {
+    content: '';
+    position: absolute;
+    top: -100px; left: 50%;
+    transform: translateX(-50%);
+    width: 400px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(200,146,42,.15), transparent 70%);
+    pointer-events: none;
+  }
+
+  .waitlist-card h2 {
+    font-size: clamp(1.8rem, 4vw, 2.5rem);
+    margin-bottom: .75rem;
+  }
+
+  .waitlist-card p {
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    line-height: 1.65;
+  }
+
+  .waitlist-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .waitlist-form input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: .9rem 1.25rem;
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: .95rem;
+    outline: none;
+    transition: border-color .2s;
+    width: 100%;
+  }
+
+  .waitlist-form input:focus { border-color: var(--amber); }
+  .waitlist-form input::placeholder { color: var(--muted); }
+
+  .waitlist-form .btn-primary { width: 100%; padding: 1rem; font-size: 1rem; }
+
+  .waitlist-perks {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+
+  .perk {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    font-size: .8rem;
+    color: var(--muted);
+  }
+
+  .perk-check { color: var(--green); }
+
+  @media (max-width: 768px) {
+    .waitlist-card { padding: 2rem 1.5rem; }
+  }
+</style>

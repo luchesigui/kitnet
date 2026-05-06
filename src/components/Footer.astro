@@ -1,0 +1,33 @@
+---
+---
+<footer>
+  <div class="logo">kitnet<span>.</span>pro</div>
+  <span>© 2025 · Feito para o pequeno e médio investidor brasileiro</span>
+  <span>contato@kitnet.pro</span>
+</footer>
+
+<style>
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: .8rem;
+  }
+
+  .logo {
+    font-family: 'Fraunces', serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -.01em;
+  }
+
+  .logo span { color: var(--amber); }
+
+  @media (max-width: 768px) {
+    footer { flex-direction: column; gap: 1rem; text-align: center; }
+  }
+</style>

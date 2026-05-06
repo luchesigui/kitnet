@@ -1,0 +1,114 @@
+---
+const rows = [
+  { feature: 'Simulador de viabilidade (VPL, TIR, Payback)', us: true,  pilota: false, obras: false, kait: true  },
+  { feature: 'Controle de obra orçado × realizado',           us: true,  pilota: false, obras: true,  kait: false },
+  { feature: 'Rateio de água, luz e condomínio',              us: true,  pilota: true,  obras: false, kait: false },
+  { feature: 'Cobrança automática via WhatsApp',              us: true,  pilota: true,  obras: false, kait: false },
+  { feature: 'Payback dinâmico (obra → locação)',             us: true,  pilota: false, obras: false, kait: false },
+  { feature: 'Portal do sócio / modo visualizador',           us: true,  pilota: false, obras: false, kait: 'parcial' },
+  { feature: 'Método involutivo para pequeno investidor',     us: true,  pilota: false, obras: false, kait: false },
+  { feature: 'Focado em 10–20 unidades (não incorporadoras)', us: true,  pilota: true,  obras: false, kait: false },
+];
+
+function cell(v: boolean | string) {
+  if (v === true) return { label: '✓', cls: 'check' };
+  if (v === 'parcial') return { label: 'parcial', cls: 'partial' };
+  return { label: '–', cls: 'cross' };
+}
+---
+<section id="compare" class="compare-section">
+  <div class="compare-inner">
+    <div class="section-tag">Comparativo</div>
+    <h2>Por que nenhum concorrente resolve<br />o problema completo.</h2>
+
+    <table class="compare-table">
+      <thead>
+        <tr>
+          <th>Funcionalidade</th>
+          <th class="highlight">kitnet.pro</th>
+          <th>Pilota / MyKitnet</th>
+          <th>Gestor Obras</th>
+          <th>KAIT</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => {
+          const us     = cell(r.us);
+          const pilota = cell(r.pilota);
+          const obras  = cell(r.obras);
+          const kait   = cell(r.kait);
+          return (
+            <tr>
+              <td>{r.feature}</td>
+              <td class="col-us"><span class={us.cls}>{us.label}</span></td>
+              <td><span class={pilota.cls}>{pilota.label}</span></td>
+              <td><span class={obras.cls}>{obras.label}</span></td>
+              <td><span class={kait.cls}>{kait.label}</span></td>
+            </tr>
+          );
+        })}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<style>
+  .compare-section {
+    padding: 6rem 2rem;
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-inner { max-width: 1000px; margin: 0 auto; }
+
+  .compare-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 3rem;
+    font-size: .875rem;
+  }
+
+  .compare-table thead th {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-size: .7rem;
+    font-weight: 700;
+    letter-spacing: .08em;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .compare-table thead th:not(:first-child) { text-align: center; }
+  .compare-table thead th.highlight { color: var(--amber-lt); }
+
+  .compare-table tbody tr {
+    border-bottom: 1px solid var(--border);
+    transition: background .15s;
+  }
+
+  .compare-table tbody tr:hover { background: var(--surface2); }
+
+  .compare-table tbody td {
+    padding: .9rem 1.25rem;
+    color: var(--muted);
+  }
+
+  .compare-table tbody td:first-child { color: var(--text); font-weight: 500; }
+  .compare-table tbody td:not(:first-child) { text-align: center; }
+
+  .check   { color: var(--green); font-size: 1rem; }
+  .cross   { color: #555; font-size: 1rem; }
+  .partial { color: var(--amber); font-size: .75rem; font-weight: 600; }
+
+  .col-us {
+    background: rgba(200,146,42,.05);
+    border-left: 1px solid rgba(200,146,42,.15);
+    border-right: 1px solid rgba(200,146,42,.15);
+  }
+
+  @media (max-width: 768px) {
+    .compare-table { font-size: .78rem; }
+  }
+</style>

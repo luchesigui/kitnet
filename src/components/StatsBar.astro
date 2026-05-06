@@ -1,0 +1,64 @@
+---
+const stats = [
+  { value: '68%',   label: 'Investidores usam planilhas manuais',  raw: 68,  suffix: '%'  },
+  { value: '3–4',   label: 'Ferramentas diferentes no processo',   raw: 4,   suffix: ''   },
+  { value: 'R$47k', label: 'Perda média por obra sem controle',    raw: 47,  suffix: 'k'  },
+  { value: '18 mi', label: 'Unidades habitacionais no déficit',    raw: 18,  suffix: ' mi'},
+];
+---
+<div class="stats-bar">
+  {stats.map((s, i) => (
+    <div class="stat">
+      <div class="stat-value" data-raw={s.raw} data-suffix={s.suffix}>{s.value}</div>
+      <div class="stat-label">{s.label}</div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .stats-bar {
+    background: var(--surface);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+  }
+
+  .stat {
+    text-align: center;
+    padding: 1rem 2rem;
+    position: relative;
+  }
+
+  .stat + .stat::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 10%; bottom: 10%;
+    width: 1px;
+    background: var(--border);
+  }
+
+  .stat-value {
+    font-family: 'Fraunces', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--amber-lt);
+    line-height: 1;
+    margin-bottom: .3rem;
+  }
+
+  .stat-label {
+    font-size: .8rem;
+    color: var(--muted);
+    font-weight: 500;
+    letter-spacing: .03em;
+    text-transform: uppercase;
+  }
+
+  @media (max-width: 768px) {
+    .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    .stat + .stat::before { display: none; }
+  }
+</style>
